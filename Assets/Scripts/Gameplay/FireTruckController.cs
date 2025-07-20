@@ -6,8 +6,8 @@ public class FireTruckController : MonoBehaviour
     public float rotationSpeed = 100f;
 
     [Header("Camera Settings")]
-    public Transform cameraRig; // Main Camera langsung atau rig tanpa rotasi tambahan
-    public Vector3 cameraOffset = new Vector3(0f, 9f, -5f); // Sesuaikan supaya mobil pas di layar
+    public Transform cameraRig;
+    public Vector3 cameraOffset = new Vector3(0f, 9f, -5f); 
 
     [HideInInspector]
     public bool useMouseRotation = true;
@@ -24,14 +24,13 @@ public class FireTruckController : MonoBehaviour
         // Kamera selalu di posisi offset, mengikuti mobil, selalu center
         if (cameraRig != null)
         {
-            // Posisi selalu di belakang mobil (local space), biar gak geser saat belok
+            // Posisi selalu di belakang mobil
             cameraRig.position = transform.TransformPoint(cameraOffset);
 
-            // Kamera selalu lihat mobil (bukan hanya ikuti rotasi)
+            // Kamera selalu lihat mobil bukan cuma ikut rotasi
             cameraRig.LookAt(transform.position + Vector3.up * 2f);
         }
 
-        // Hanya bisa rotasi pakai keyboard A/D, bukan mouse saat di FireZone
         if (useMouseRotation)
             transform.Rotate(Vector3.up, turn);
 

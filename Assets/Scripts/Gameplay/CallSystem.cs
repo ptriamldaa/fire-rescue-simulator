@@ -67,7 +67,7 @@ public class CallSystem : MonoBehaviour
         fireGameManager.StartMission(fireGroups.Length);
 
         infoText.text = "Misi dimulai! Padamkan api sekarang.";
-        Invoke("ClearInfo", 5f);
+        Invoke("ClearInfo", 2f);
     }
 
     public void DeclineCall()

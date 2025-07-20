@@ -121,7 +121,7 @@ public class CallSystem_Level3 : MonoBehaviour
         fireGameManager.StartMission(fireGroups.Length);
 
         infoText.text = "Misi dimulai! Arahkan mobil ke lokasi dan padamkan api!";
-        Invoke(nameof(ClearInfo), 5f);
+        Invoke(nameof(ClearInfo), 3f);
 
         fireTruckGroup.SetActive(true);
     }

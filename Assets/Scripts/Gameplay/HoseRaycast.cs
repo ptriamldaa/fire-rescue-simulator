@@ -9,7 +9,7 @@ public class HoseRaycast : MonoBehaviour
 
     void Start()
     {
-        // Cari rayOrigin otomatis kalau belum di-assign
+        // Cari rayOrigin otomatis kalau belum di drag
         if (rayOrigin == null)
             rayOrigin = transform;
 
@@ -19,7 +19,7 @@ public class HoseRaycast : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetMouseButton(1)) // Klik kanan tahan untuk semprot
+        if (Input.GetMouseButton(1)) 
         {
             if (!waterSpray.isPlaying)
                 waterSpray.Play();
@@ -36,8 +36,8 @@ public class HoseRaycast : MonoBehaviour
                     FireUnitController fireUnit = hit.collider.GetComponentInParent<FireUnitController>();
                     if (fireUnit != null)
                     {
-                        fireUnit.Spray();      // Semprot yang kena
-                        fireUnit.shrinkSpeed = extinguishRate; // Biar padam lebih cepat
+                        fireUnit.Spray();      
+                        fireUnit.shrinkSpeed = extinguishRate;
                     }
                 }
             }

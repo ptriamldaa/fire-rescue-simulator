@@ -9,11 +9,19 @@ public class FireGameManager : MonoBehaviour
     public GameObject scoreBackground;
     public GameObject missionCompletePanel;
 
-    public int score = 0;
-    public int scorePerFire = 10;
+    [Header("Score Settings")]
+    public int scorePerFire = 10; 
+
     private int totalFires = 0;
     private int extinguishedFires = 0;
     private bool missionComplete = false;
+    public static int globalScore = 0;
+
+    void Start()
+    {
+        if (scoreBackground != null)
+            scoreBackground.SetActive(false);
+    }
 
     public void StartMission(int fireGroupCount)
     {
@@ -21,16 +29,23 @@ public class FireGameManager : MonoBehaviour
         extinguishedFires = 0;
         missionComplete = false;
 
+        if (scoreBackground != null)
+            scoreBackground.SetActive(true);
+
+        if (scoreText != null)
+            scoreText.text = $"Score: {globalScore}";
+
         Debug.Log($"🚒 Misi dimulai dengan {totalFires} titik api.");
     }
 
     public void ReportFireExtinguished()
     {
         extinguishedFires++;
-        score += scorePerFire;
+
+        globalScore += scorePerFire;
 
         if (scoreText != null)
-            scoreText.text = $"Score: {score}";
+            scoreText.text = $"Score: {globalScore}";
 
         if (!missionComplete && extinguishedFires >= totalFires)
         {
@@ -38,11 +53,8 @@ public class FireGameManager : MonoBehaviour
             timerManager.StopTimer();
             infoText.text = "Misi berhasil!";
 
-            if (scoreBackground != null)
-                scoreBackground.SetActive(true);
-
             if (missionCompletePanel != null)
-                missionCompletePanel.SetActive(true);  
+                missionCompletePanel.SetActive(true);
         }
     }
 
@@ -55,4 +67,8 @@ public class FireGameManager : MonoBehaviour
         }
     }
 
+    public static void ResetScore()
+    {
+        globalScore = 0;
+    }
 }
