@@ -8,9 +8,10 @@ public class FireGameManager : MonoBehaviour
     public TextMeshProUGUI scoreText;
     public GameObject scoreBackground;
     public GameObject missionCompletePanel;
+    public GameObject missionFailedPanel;
 
     [Header("Score Settings")]
-    public int scorePerFire = 10; 
+    public int scorePerFire = 10;
 
     private int totalFires = 0;
     private int extinguishedFires = 0;
@@ -64,6 +65,9 @@ public class FireGameManager : MonoBehaviour
         {
             missionComplete = true;
             infoText.text = "Misi Gagal! Waktu habis.";
+
+            if (missionFailedPanel != null)
+                missionFailedPanel.SetActive(true); 
         }
     }
 
